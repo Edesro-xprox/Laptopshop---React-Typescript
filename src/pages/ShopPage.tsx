@@ -1,11 +1,38 @@
+import { useState } from 'react';
 import Header from '../components/Header.tsx'
-// import Navbar from './components/Navbar.tsx'
 import Product from '../components/Product.tsx'
 import { useCart } from '../hooks/useCart.ts';
 import '../App.css';
+import './ShopPage.css';
+import imgCarrusel1 from '../assets/img/img_carrusel_1.png';
+import imgCarrusel2 from '../assets/img/img_carrusel_2.png';
+import imgCarrusel3 from '../assets/img/img_carrusel_3.png';
+import { useNavigate } from 'react-router-dom';
 
 function ShopPage() {
-  const { cart, removeCart, removeFromCart, modifyQuantity, data, addToCart, addingIds, isEmpty, cartTotal, loadProducts, loadCatalog, loadingCart, select, handleSelect }  = useCart();
+  const navigate = useNavigate();
+  const { 
+    cart, removeCart, removeFromCart, modifyQuantity, all, addToCart, addingIds, isEmpty, cartTotal, loadProducts,
+    loadCatalog, loadingCart, select, handleSelect
+  }  = useCart();
+  const [carouselPage, setCarouselPage] = useState(0); //hook para manejar los items del carrusel ¡Lo mejor de nextshop!
+  const productsPerPage = 4;
+  const pageCount = Math.ceil(8 / productsPerPage);
+  const allTemporal = all.slice(0,8);
+  const visibleProducts = allTemporal.slice(carouselPage * productsPerPage, (carouselPage + 1) * productsPerPage)
+  // const pageCount = Math.ceil(data.length / productsPerPage);
+  // const visibleProducts = data.slice(
+  //   carouselPage * productsPerPage,
+  //   (carouselPage + 1) * productsPerPage
+  // );
+
+  const [activeSlide, setActiveSlide] = useState(0); //hook para manejar las imágenes del carrusel
+  const carouselImages: string[] = [imgCarrusel1, imgCarrusel2, imgCarrusel3]; //data del carrusel imágenes
+
+  const handleProductTypeSelect = (type: string) => {
+    handleSelect(type);
+    navigate('/catalogPage');
+  };
 
   return (
     <>
@@ -19,40 +46,113 @@ function ShopPage() {
         loadProducts={loadProducts}
         loadingCart={loadingCart}
         select={select}
-        handleSelect={handleSelect}
-        isVisibleType={true}
-        isVisibleCart={true}
-        isVisibleLogout={true}
+        handleSelect={handleProductTypeSelect}
+        isViewType={true}
+        isViewCart={true}
+        isViewLogout={true}
       />
-      {/* <Navbar/> */}
-      <main className="mt-5 main-shop p-2">
-        <h2 className="text-center">Nuestra Colección</h2>
-        <div className="row">
-          {loadCatalog ? (
-            <div className="d-flex justify-content-center text-center mt-5 fs-4">
-              <div className='spin-loading'></div>
-                Cargando productos...
+
+      <section className="header-carousel" aria-label="Carrusel de promociones">
+        {carouselImages.length === 0 ? (
+          <div className="header-carousel-empty">
+            {/* <img src={imgCarrusel1}></img> */}
+            {/* <img src={imgCarrusel2}></img>
+            <img src={imgCarrusel3}></img> */}
+          </div>
+        ) : (
+          <>
+            <img
+              className="header-carousel-image" 
+              src={carouselImages[activeSlide]}
+              alt={`Promoción ${activeSlide + 1}`}
+            />
+            {carouselImages.length > 1 && (
+              <>
+                <button
+                  type="button"
+                  className="header-carousel-control header-carousel-previous"
+                  onClick={() => setActiveSlide((activeSlide - 1 + carouselImages.length) % carouselImages.length)}
+                  aria-label="Imagen anterior"
+                >
+                  ‹
+                </button>
+                <button
+                  type="button"
+                  className="header-carousel-control header-carousel-next"
+                  onClick={() => setActiveSlide((activeSlide + 1) % carouselImages.length)}
+                  aria-label="Imagen siguiente"
+                >
+                  ›
+                </button>
+                <div className="header-carousel-indicators">
+                  {carouselImages.map((_, index) => (
+                    <button
+                      key={index}
+                      type="button"
+                      className={index === activeSlide ? 'is-active' : ''}
+                      onClick={() => setActiveSlide(index)}
+                      aria-label={`Ir a la imagen ${index + 1}`}
+                    />
+                  ))}
+                </div>
+              </>
+            )}
+          </>
+        )}
+      </section>
+
+      <main className="shop-featured">
+        {/* Título y botones de navegación */}
+        <div className="shop-featured-heading">
+          <h2>¡Lo mejor de NextShop!</h2>
+          {pageCount > 1 && (
+            <div className="shop-featured-controls">
+              <button
+                type="button"
+                onClick={() => setCarouselPage((carouselPage - 1 + pageCount) % pageCount)}
+                aria-label="Mostrar los productos anteriores"
+              >
+                ‹
+              </button>
+              <button
+                type="button"
+                onClick={() => setCarouselPage((carouselPage + 1) % pageCount)}
+                aria-label="Mostrar los siguientes productos"
+              >
+                ›
+              </button>
             </div>
-          ) :
-          data.length == 0 ?
-          (<p className="text-center mt-5 fs-4">No hay items disponibles</p>)
-          : (
-            data.map(d => (
-              <Product
-                price={d.price}
-                name={d.name}
-                image={d.image}
-                key={d._id}
-                description={d.description}
-                product={d}
-                addToCart={addToCart}
-                isAdding={addingIds.includes(d._id)}
-                type={d.type}
-              />
-            ))
           )}
         </div>
+
+        {/* Carrusel de productos */}
+        {loadCatalog ? (
+          <div className="shop-featured-message" role="status">
+            <span className="spin-loading" aria-hidden="true" />
+            Cargando productos...
+          </div>
+        ) : allTemporal.length === 0 ? (
+          <p className="shop-featured-message">No hay productos disponibles</p>
+        ) : (
+          <div className="shop-product-grid">
+            {visibleProducts.map((product) => (
+              <Product
+                price={product.price}
+                name={product.name}
+                image={product.image}
+                key={product._id}
+                description={product.description}
+                product={product}
+                addToCart={addToCart}
+                isAdding={addingIds.includes(product._id)}
+                type={product.type}
+                isViewAddCart={false}
+              />
+            ))}
+          </div>
+        )}
       </main>
+
       <footer className="bg-dark mt-5 py-5">
         <div className="container-xl">
           <p className="text-white text-center fs-4 mt-4 m-md-0">Next Shop - Todos los derechos reservados</p>

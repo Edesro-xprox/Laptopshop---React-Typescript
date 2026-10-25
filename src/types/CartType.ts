@@ -14,7 +14,7 @@ type CartType = {
     total: number;
 };
 
-type CartProductType = Pick<ProductType,'_id' | 'name' | 'image' | 'price'> & { quantity: number };
+type CartProductType = Pick<ProductType,'_id' | 'name' | 'image' | 'price' | 'type'> & { quantity: number };
 
 interface CartContextType {
     cartId: string;

@@ -6,6 +6,7 @@ import './App.css';
 import RoutePage from './pages/RegisterPage.tsx';
 import { AuthProvider } from './context/AuthContext';
 import { CartProvider } from './context/CartContext.tsx';
+import CatalogPage from './pages/CatalogPage.tsx';
 // import { CartProvider } from './context/CartContext.tsx';
 
 function App() {
@@ -16,6 +17,7 @@ function App() {
           <Route path="/" element={<Navigate to="loginPage" />} />
           <Route path="/loginPage" element={<LoginPage />}></Route>
           <Route path="/shopPage" element={<ShopPage />}></Route>
+          <Route path='/catalogPage' element={<CatalogPage/>}></Route>
           <Route path="/detailPage" element={<DetailPage />}></Route>
           <Route path='/registerPage' element={<RoutePage />}></Route>
         </Routes>

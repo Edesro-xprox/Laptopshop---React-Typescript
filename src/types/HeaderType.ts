@@ -11,9 +11,9 @@ interface HeaderProps{
     loadingCart: boolean;
     select: string;
     handleSelect: (type: string) => void;
-    isVisibleType: boolean;
-    isVisibleCart: boolean;
-    isVisibleLogout: boolean;
+    isViewType: boolean;
+    isViewCart: boolean;
+    isViewLogout: boolean;
 }
 
 export type { HeaderProps }

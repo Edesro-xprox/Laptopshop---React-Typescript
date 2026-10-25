@@ -12,6 +12,7 @@ function DetailPage() {
   const navigate = useNavigate();
   const location = useLocation();
   const product = location.state?.product;
+  
   const specsRef = useRef<HTMLDivElement>(null);
 
   const handleSeeMoreSpecs = () => {
@@ -31,12 +32,14 @@ function DetailPage() {
       </div>
     );
   }
+
+  const quantity = cart.find((c) => c._id == product._id)?.quantity || 0;
   
   const specifications = Array.isArray(product?.specifications) ? product.specifications : [];
   const previewSpecs = specifications.slice(0, 4);
   const leftSpecs = previewSpecs.slice(0, 2);
   const rightSpecs = previewSpecs.slice(2, 4);
-
+  
   return (
     <>
       <Header 
@@ -50,9 +53,9 @@ function DetailPage() {
         loadingCart={loadingCart}
         select={select}
         handleSelect={handleSelect}
-        isVisibleType={false}
-        isVisibleCart={true}
-        isVisibleLogout={true}
+        isViewType={false}
+        isViewCart={true}
+        isViewLogout={true}
       />
 
       <main className="d-flex px-5 py-5 w-100" style={{ gap: '6%' }}>
@@ -91,11 +94,20 @@ function DetailPage() {
 
               <div className="d-flex mt-5">
                 <div className="d-flex gap-4 align-items-center" style={{ marginRight: '5%' }}>
-                  <button type="button" className="btn btn-dark px-3 py-2 fw-bold" onClick={() => modifyQuantity(product._id, -1)}>
+                  <button 
+                    type="button" className="btn btn-dark px-3 py-2 fw-bold" 
+                    onClick={() => modifyQuantity(product._id, -1)}
+                    disabled={quantity == 0}
+                  >
                     -
                   </button>
-                  <span className="fw-bold fs-5">{cart.find((c) => c._id == product._id)?.quantity || 0}</span>
-                  <button type="button" className="btn btn-dark px-3 py-2 fw-bold" onClick={() => modifyQuantity(product._id, 1)}>
+                  <span className="fw-bold fs-5">{quantity}</span>
+                  <button 
+                    type="button" 
+                    className="btn btn-dark px-3 py-2 fw-bold"
+                    onClick={() => modifyQuantity(product._id, 1)}
+                    disabled={quantity == 0}
+                  >
                     +
                   </button>
                 </div>

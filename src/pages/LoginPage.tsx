@@ -7,30 +7,35 @@ const LoginPage = () => {
   return (
     <div
       className="d-flex justify-content-center align-items-center min-vh-100"
-      style={{ backgroundColor: '#f1f3f5' }}
+      style={{
+        padding: '24px',
+        background: 'radial-gradient(circle at top left, #fff4e5 0, transparent 36%), linear-gradient(135deg, #f8fafc 0%, #eef2f7 100%)'
+      }}
     >
       <LoadingOverlay open={loading}></LoadingOverlay>
       <form
         onSubmit={handleSubmit}
-        className="p-4 block"
+        className="block"
         style={{
-          width: '380px',
-          borderRadius: '16px',
-          backgroundColor: '#5A5A5A',
-          color: '#ffffff',
-          boxShadow: '0 0 20px rgba(0,0,0,0.12)',
-          padding: '1%',
-          border: '5px solid #474747'
+          width: '420px',
+          maxWidth: '100%',
+          boxSizing: 'border-box',
+          borderRadius: '24px',
+          backgroundColor: '#ffffff',
+          color: '#172033',
+          boxShadow: '0 24px 64px rgba(23, 32, 51, 0.14)',
+          padding: '40px',
+          border: '1px solid rgba(23, 32, 51, 0.08)',
+          borderTop: '4px solid #e99401'
         }}
       >
-        <div className="text-center fw-bold fs-3">
-          {/* <span className='text-primary'>&lt;/&gt;</span>  */}
-          <span className="text-white">Next</span>
-          <span className="text-primary">Shop</span>
+        <div className="text-center fw-bold fs-3" style={{ letterSpacing: '-0.04em' }}>
+          <span style={{ color: '#172033' }}>Next</span>
+          <span style={{ color: '#e99401' }}>Shop</span>
         </div>
 
         <div className="mt-4">
-          <label htmlFor="username" className="fw-bold text-white block">
+          <label htmlFor="username" className="fw-bold block" style={{ color: '#344054' }}>
             Usuario:
           </label>
           <input
@@ -44,7 +49,7 @@ const LoginPage = () => {
         </div>
 
         <div className="mt-4">
-          <label htmlFor="password" className="fw-bold text-white">
+          <label htmlFor="password" className="fw-bold" style={{ color: '#344054' }}>
             Contraseña:
           </label>
           <input
@@ -58,13 +63,34 @@ const LoginPage = () => {
         </div>
 
         <div className="d-flex justify-content-center mt-5">
-          <button type="submit" className="btn text-white bg-primary" onClick={handleSubmit}>
+          <button
+            type="submit"
+            className="btn"
+            onClick={handleSubmit}
+            style={{
+              width: '100%',
+              padding: '12px 20px',
+              border: 'none',
+              borderRadius: '12px',
+              background: 'linear-gradient(135deg, #f2a900 0%, #e18400 100%)',
+              color: '#ffffff',
+              fontWeight: 700,
+              letterSpacing: '0.04em',
+              boxShadow: '0 8px 18px rgba(225, 132, 0, 0.24)'
+            }}
+          >
             INGRESAR
           </button>
         </div>
 
-        <div className='form-question'>
-          <a className='question' onClick={handleNewRegister}>¿No estás registrado?</a>
+        <div className="form-question" style={{ marginTop: '20px' }}>
+          <a
+            className="question"
+            onClick={handleNewRegister}
+            style={{ color: '#667085', fontWeight: 500, textDecoration: 'none' }}
+          >
+            ¿No estás registrado?
+          </a>
         </div>
       </form>
     </div>

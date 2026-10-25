@@ -2,7 +2,7 @@ import { useNavigate } from "react-router-dom";
 import type { ProductProps } from "../types/ProductType.ts";
 import { getImageUrl } from "../utils/image.ts";
 
-function Product({product, image, name, price, addToCart, isAdding = false, type}:ProductProps) {
+function Product({product, image, name, price, addToCart, isAdding = false, type, isViewAddCart}:ProductProps) {
     const navigate = useNavigate();
     
     const handleImageClick = () => {
@@ -11,7 +11,13 @@ function Product({product, image, name, price, addToCart, isAdding = false, type
     
     return(
         <div className="col-md-6 col-lg-4 my-4 text-center">
-            <div className="card h-100">
+            <div
+                className="card h-100"
+                style={{
+                    border: "2px solid rgba(233, 148, 1, 0.55)",
+                    boxShadow: "0 8px 24px rgba(23, 32, 51, 0.08)"
+                }}
+            >
                 <img
                 src={getImageUrl(type, image)}
                 alt="imagen laptop"
@@ -37,6 +43,7 @@ function Product({product, image, name, price, addToCart, isAdding = false, type
                     <button
                         type="button"
                         className="btn btn-dark mt-auto btnBuyProduct"
+                        style={{ "display": isViewAddCart ? "inline" : "none" }}
                         onClick={() => addToCart(product)}
                         disabled={isAdding}
                         aria-busy={isAdding}

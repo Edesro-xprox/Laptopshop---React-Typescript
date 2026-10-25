@@ -16,6 +16,7 @@ interface ProductProps{
     addToCart: (product: ProductType) => Promise<unknown>;
     isAdding?: boolean;
     type: string;
+    isViewAddCart: boolean;
 }
 
 export type {

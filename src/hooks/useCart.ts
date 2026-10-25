@@ -13,7 +13,7 @@ const useCart = () =>{
     const [loadCatalog, setLoadCatalog] = useState<boolean>(false);
     const [loadingCart, setLoadingCart] = useState<boolean>(true);
     const [addingIds, setAddingIds] = useState<string[]>([]);
-    const [select, setSelect] = useState('laptop');
+    const [select, setSelect] = useState('');
     const { user } = useAuth();
     const { cartId } = useCartInfo();
 
@@ -158,6 +158,7 @@ const useCart = () =>{
         removeFromCart,
         modifyQuantity,
         data,
+        all,
         addToCart,
         addingIds,
         setCart,
