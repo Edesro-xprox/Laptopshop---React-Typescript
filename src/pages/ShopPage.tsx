@@ -7,7 +7,10 @@ import './ShopPage.css';
 import imgCarrusel1 from '../assets/img/img_carrusel_1.png';
 import imgCarrusel2 from '../assets/img/img_carrusel_2.png';
 import imgCarrusel3 from '../assets/img/img_carrusel_3.png';
+import first_offer from '../assets/img/first_offer.jpg';
+import second_offer from '../assets/img/second_offer.jpg';
 import { useNavigate } from 'react-router-dom';
+import { getImageUrl } from '../utils/image.ts';
 
 function ShopPage() {
   const navigate = useNavigate();
@@ -20,6 +23,7 @@ function ShopPage() {
   const pageCount = Math.ceil(8 / productsPerPage);
   const allTemporal = all.slice(0,8);
   const visibleProducts = allTemporal.slice(carouselPage * productsPerPage, (carouselPage + 1) * productsPerPage)
+  const keepWatchingProducts = all.slice(0, 4);
   // const pageCount = Math.ceil(data.length / productsPerPage);
   // const visibleProducts = data.slice(
   //   carouselPage * productsPerPage,
@@ -151,6 +155,49 @@ function ShopPage() {
             ))}
           </div>
         )}
+
+        <div className='offers_container'>
+          <img className='offers' src={first_offer}></img>
+        </div>
+
+        <section className="keepWatching" aria-labelledby="keep-watching-title">
+          <h2 id="keep-watching-title">Continúa explorando</h2>
+          {loadCatalog ? (
+            <p className="keep-watching-message" role="status">Cargando productos...</p>
+          ) : keepWatchingProducts.length === 0 ? (
+            <p className="keep-watching-message">No hay productos disponibles</p>
+          ) : (
+            <div className="keep-watching-grid">
+              {keepWatchingProducts.map((product) => (
+                <article className="keep-watching-product" key={product._id}>
+                  <button
+                    type="button"
+                    className="keep-watching-image-button"
+                    onClick={() => navigate('/detailPage', { state: { product } })}
+                    aria-label={`Ver detalles de ${product.name}`}
+                  >
+                    <img
+                      src={getImageUrl(product.type, product.image)}
+                      alt={product.name}
+                    />
+                  </button>
+                  <button
+                    type="button"
+                    className="keep-watching-name"
+                    onClick={() => navigate('/detailPage', { state: { product } })}
+                  >
+                    {product.name}
+                  </button>
+                  <p className="keep-watching-price">S/{product.price}</p>
+                </article>
+              ))}
+            </div>
+          )}
+        </section>
+
+        <div className='offers_container'>
+          <img className='offers' src={second_offer}></img>
+        </div>
       </main>
 
       <footer className="bg-dark mt-5 py-5">
