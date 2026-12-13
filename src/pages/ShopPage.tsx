@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import Header from '../components/Header.tsx'
 import Product from '../components/Product.tsx'
+import RatingStars from '../components/RatingStars.tsx';
 import { useCart } from '../hooks/useCart.ts';
 import '../App.css';
 import './ShopPage.css';
@@ -14,14 +15,15 @@ import { getImageUrl } from '../utils/image.ts';
 
 function ShopPage() {
   const navigate = useNavigate();
-  const { 
+  const {
     cart, removeCart, removeFromCart, modifyQuantity, all, addToCart, addingIds, isEmpty, cartTotal, loadProducts,
     loadCatalog, loadingCart, select, handleSelect
-  }  = useCart();
+  } = useCart();
   const [carouselPage, setCarouselPage] = useState(0); //hook para manejar los items del carrusel ¡Lo mejor de nextshop!
   const productsPerPage = 4;
   const pageCount = Math.ceil(8 / productsPerPage);
-  const allTemporal = all.slice(0,8);
+  console.log('all:', all);
+  const allTemporal = all.sort((a, b) => b.valoration - a.valoration).slice(0, 8);
   const visibleProducts = allTemporal.slice(carouselPage * productsPerPage, (carouselPage + 1) * productsPerPage)
   const keepWatchingProducts = all.slice(0, 4);
   // const pageCount = Math.ceil(data.length / productsPerPage);
@@ -35,17 +37,17 @@ function ShopPage() {
 
   const handleProductTypeSelect = (type: string) => {
     handleSelect(type);
-    navigate('/catalogPage');
+    navigate('/catalogPage', { state: { type } });
   };
 
   return (
-    <>
-      <Header 
-        cart={cart} 
-        removeFromCart={removeFromCart} 
-        modifyQuantity={modifyQuantity} 
-        removeCart={removeCart} 
-        isEmpty={isEmpty} 
+    <div className="store-page-background">
+      <Header
+        cart={cart}
+        removeFromCart={removeFromCart}
+        modifyQuantity={modifyQuantity}
+        removeCart={removeCart}
+        isEmpty={isEmpty}
         cartTotal={cartTotal}
         loadProducts={loadProducts}
         loadingCart={loadingCart}
@@ -66,7 +68,7 @@ function ShopPage() {
         ) : (
           <>
             <img
-              className="header-carousel-image" 
+              className="header-carousel-image"
               src={carouselImages[activeSlide]}
               alt={`Promoción ${activeSlide + 1}`}
             />
@@ -188,6 +190,7 @@ function ShopPage() {
                   >
                     {product.name}
                   </button>
+                  <RatingStars rating={product.valoration} />
                   <p className="keep-watching-price">S/{product.price}</p>
                 </article>
               ))}
@@ -205,7 +208,7 @@ function ShopPage() {
           <p className="text-white text-center fs-4 mt-4 m-md-0">Next Shop - Todos los derechos reservados</p>
         </div>
       </footer>
-    </>
+    </div>
   )
 }
 

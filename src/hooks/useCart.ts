@@ -1,4 +1,4 @@
-import { useState, useEffect , useMemo } from 'react'
+import { useState, useEffect, useMemo } from 'react'
 import type { ProductType } from "../types/ProductType.ts";
 import type { CartType, CartItemType, CartProductType } from "../types/CartType.ts";
 import { CART_SERVICE } from '../services/cart.service.ts';
@@ -6,28 +6,28 @@ import { PRODUCTS_SERVICE } from '../services/product.service.ts';
 import { useAuth } from '../context/AuthContext.tsx';
 import { useCartInfo } from '../context/CartContext.tsx';
 
-const useCart = () =>{    
+const useCart = (initialType: string = '') => {
     const [all, setAll] = useState<ProductType[]>([]);
     const [data, setData] = useState<ProductType[]>([]);
     const [cart, setCart] = useState<CartProductType[]>([]);
     const [loadCatalog, setLoadCatalog] = useState<boolean>(false);
     const [loadingCart, setLoadingCart] = useState<boolean>(true);
     const [addingIds, setAddingIds] = useState<string[]>([]);
-    const [select, setSelect] = useState('');
+    const [select, setSelect] = useState(initialType);
     const { user } = useAuth();
     const { cartId } = useCartInfo();
 
-    const handleSelect = (type: string) =>{
+    const handleSelect = (type: string) => {
         setSelect(type);
     }
 
-    const loadAllProducts = async (): Promise<ProductType[]> =>{
+    const loadAllProducts = async (): Promise<ProductType[]> => {
         const res = await PRODUCTS_SERVICE.getAllProducts();
         setAll(res.data);
         return res.data;
     }
 
-    const loadProducts = async (type: string) =>{
+    const loadProducts = async (type: string) => {
         setLoadCatalog(true);
         try {
             const res = await PRODUCTS_SERVICE.getProducts(type);
@@ -39,7 +39,7 @@ const useCart = () =>{
 
     const loadCart = async (products: ProductType[] = all) => {
         setLoadingCart(true);
-        try{
+        try {
             const res = await CART_SERVICE.getCart();
             // res.data debe ser un CartType
             const cartData: CartType = res.data.filter((c: CartType) => c.userId == user?._id)[0];
@@ -59,14 +59,14 @@ const useCart = () =>{
                 }
             }).filter((c: CartProductType | null) => c != null) as CartProductType[] || [];
             setCart(cartWithProductData);
-        }catch(error){
+        } catch (error) {
             console.error(error);
-        }finally{
+        } finally {
             setLoadingCart(false);
         }
     }
 
-    useEffect(() =>{
+    useEffect(() => {
         const initialize = async () => {
             try {
                 const products = await loadAllProducts();
@@ -78,19 +78,23 @@ const useCart = () =>{
         };
 
         void initialize();
-        void loadProducts('laptop');
-    },[])
+    }, []);
+
+    useEffect(() => {
+        setSelect(initialType);
+        void loadProducts(initialType);
+    }, [initialType]);
 
 
     const addToCart = async (product: ProductType) => {
         if (addingIds.includes(product._id)) return;
         setAddingIds((prev) => [...prev, product._id]);
         try {
-            if(cart.some(c => c._id == product._id)){
+            if (cart.some(c => c._id == product._id)) {
                 await modifyQuantity(product._id, 1);
                 return;
             }
-            const newCart = [...cart, {...product, quantity: 1}];
+            const newCart = [...cart, { ...product, quantity: 1 }];
             // Convertir el carrito actual a la estructura CartItemType[]
             const items: CartItemType[] = newCart.map(c => ({
                 _id: c._id,
@@ -104,13 +108,13 @@ const useCart = () =>{
 
             // Generar el nuevo id del carrito
             const carts = await CART_SERVICE.getCart();
-            
+
             let cartIdCurrent = null, lastId = null;
 
-            if(carts.data.length > 0 && !Boolean(cartIdCurrent)){
+            if (carts.data.length > 0 && !Boolean(cartIdCurrent)) {
                 lastId = carts.data.map((c: CartType) => c._id).at(-1);
                 cartIdCurrent = `cart_${String(Number(lastId.split('_')[1]) + 1).padStart(3, '0')}`;
-            }else{
+            } else {
                 cartIdCurrent = 'cart_001';
             }
 
@@ -140,7 +144,7 @@ const useCart = () =>{
         return res;
     }
 
-    const isEmpty = useMemo(() => cart.length == 0,[cart]); 
+    const isEmpty = useMemo(() => cart.length == 0, [cart]);
     // const cartTotal = useMemo(() => cart.reduce((total: number,c: CartType) => total += c.quantity * c.price,0),[cart]);
     const cartTotal = useMemo(() => {
         return cart.reduce((total: number, c: CartProductType) => {

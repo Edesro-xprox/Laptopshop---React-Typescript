@@ -113,6 +113,7 @@
   border: 1px solid #e3e7ed;
   border-radius: 12px;
   background: #E89301;
+  color: white;
   cursor: pointer;
   transition: border-color 160ms ease, background-color 160ms ease;
 }
@@ -128,10 +129,198 @@
   object-fit: contain;
 }
 
-.shop-navbar-actions #carrito {
-  z-index: 110;
+.shop-navbar-settings {
+  position: relative;
+}
+
+.shop-navbar-settings-menu {
+  position: absolute;
+  top: calc(100% + 8px);
+  right: 0;
+  z-index: 1100;
+  min-width: 150px;
+  padding: 6px;
   border: 1px solid #e8ebef;
-  border-radius: 12px;
+  border-radius: 10px;
+  background: #ffffff;
+  box-shadow: 0 12px 28px rgba(23, 32, 51, 0.14);
+}
+
+.shop-navbar-settings-menu button {
+  width: 100%;
+  padding: 10px 12px;
+  border: 0;
+  border-radius: 7px;
+  background: transparent;
+  color: #252b35;
+  font: inherit;
+  font-weight: 600;
+  text-align: left;
+  cursor: pointer;
+}
+
+.shop-navbar-settings-menu button:hover,
+.shop-navbar-settings-menu button:focus-visible {
+  background: #fff6e8;
+  color: #c87d00;
+  outline: none;
+}
+
+/* Backdrop de la barra lateral del carrito */
+.cart-sidebar-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  background-color: rgba(0, 0, 0, 0.45);
+  backdrop-filter: blur(2px);
+  z-index: 1040;
+  animation: cartFadeIn 0.2s ease-out;
+}
+
+@keyframes cartFadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+/* Barra lateral derecha del carrito (Drawer) */
+.cart-sidebar {
+  position: fixed;
+  top: 0;
+  right: 0;
+  width: min(480px, 100vw);
+  height: 100vh;
+  height: 100dvh;
+  background-color: #ffffff;
+  box-shadow: -6px 0 28px rgba(0, 0, 0, 0.15);
+  z-index: 1050;
+  display: flex;
+  flex-direction: column;
+  transform: translateX(100%);
+  visibility: hidden;
+  transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1), visibility 0.3s;
+}
+
+.cart-sidebar.cart-sidebar-open {
+  transform: translateX(0);
+  visibility: visible;
+}
+
+.cart-sidebar-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 1.25rem 1.5rem;
+  border-bottom: 1px solid #e8ebef;
+  background: #f8f9fb;
+}
+
+.cart-sidebar-title {
+  margin: 0;
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: #212529;
+}
+
+.cart-sidebar-close {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  border: 1px solid #e3e7ed;
+  border-radius: 8px;
+  background: #ffffff;
+  color: #667085;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.cart-sidebar-close:hover {
+  background: #262626;
+  color: #ffffff;
+  border-color: #262626;
+}
+
+.cart-sidebar-body {
+  flex: 1 1 auto;
+  overflow-y: auto;
+  padding: 1rem 1.25rem;
+}
+
+.cart-sidebar-body table {
+  margin-bottom: 0;
+  vertical-align: middle;
+}
+
+.cart-sidebar-body th {
+  font-size: 0.8rem;
+  text-transform: uppercase;
+  color: #6c757d;
+  font-weight: 700;
+  padding: 0.6rem 0.5rem;
+  white-space: nowrap;
+}
+
+.cart-sidebar-body td {
+  vertical-align: middle;
+  padding: 0.6rem 0.5rem;
+  font-size: 0.9rem;
+}
+
+.cart-sidebar-body img {
+  width: 44px;
+  height: 44px;
+  object-fit: contain;
+}
+
+.cart-quantity-controls {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: 600;
+}
+
+.cart-quantity-controls .btn-dark {
+  width: 24px;
+  height: 24px;
+  padding: 0 !important;
+  margin: 0 !important;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 13px;
+  line-height: 1;
+  border-radius: 4px;
+}
+
+.cart-sidebar-body .btn-danger {
+  width: 24px;
+  height: 24px;
+  padding: 0 !important;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 11px;
+  border-radius: 50%;
+}
+
+.cart-sidebar-footer {
+  flex: 0 0 auto;
+  padding: 1.25rem 1.5rem;
+  border-top: 1px solid #e8ebef;
+  background: #ffffff;
+  box-shadow: 0 -4px 12px rgba(0, 0, 0, 0.03);
+}
+
+.cart-sidebar-footer p {
+  font-size: 1.05rem;
+  margin-bottom: 0.75rem;
 }
 
 @media (max-width: 760px) {

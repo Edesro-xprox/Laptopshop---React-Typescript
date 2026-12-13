@@ -211,3 +211,50 @@
   outline: 2px solid #E89301;
   outline-offset: 4px;
 }
+
+.rating-stars {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.1rem;
+  color: #e99401;
+  font-size: 1.15rem;
+  line-height: 1;
+}
+
+.rating-stars button {
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  line-height: inherit;
+  cursor: pointer;
+}
+
+.rating-stars button:disabled {
+  cursor: wait;
+}
+
+.rating-stars button:focus-visible {
+  outline: 2px solid #1b1b1b;
+  outline-offset: 2px;
+}
+
+.rating-value {
+  margin-left: 0.35rem;
+  color: #667085;
+  font-size: 0.8rem;
+}
+
+.product-rating {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.5rem;
+  margin-top: 0.5rem;
+}
+
+.store-page-background {
+  min-height: 100vh;
+  background-color: #f5f6f8;
+}

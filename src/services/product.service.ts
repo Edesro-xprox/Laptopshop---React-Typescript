@@ -9,6 +9,10 @@ const PRODUCTS_SERVICE = {
     getAllProducts: async () => {
         const res = await api.get(PRODUCTS.getAllProducts());
         return res;
+    },
+    setValoration: async (id: string, valoration: number) => {
+        const res = await api.patch(PRODUCTS.setValoration(id), { valoration });
+        return res;
     }
 }
 

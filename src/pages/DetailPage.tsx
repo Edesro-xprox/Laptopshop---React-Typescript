@@ -1,10 +1,13 @@
-import { useRef } from 'react';
+import { useRef, useState } from 'react';
 import { useLocation, useNavigate } from 'react-router-dom';
 import Accordion from '../components/Accordion.tsx';
+import RatingStars from '../components/RatingStars.tsx';
 import '../App.css';
 import { useCart } from '../hooks/useCart.ts';
 import Header from '../components/Header.tsx';
 import { getImageUrl } from '../utils/image.ts';
+import { PRODUCTS_SERVICE } from '../services/product.service.ts';
+import { toast } from 'react-toastify';
 
 function DetailPage() {
   const { cart, removeCart, removeFromCart, modifyQuantity, isEmpty, cartTotal, loadProducts, loadingCart, select, handleSelect, addToCart, addingIds }  = useCart();
@@ -12,8 +15,22 @@ function DetailPage() {
   const navigate = useNavigate();
   const location = useLocation();
   const product = location.state?.product;
-  
+  const [valoration, setValoration] = useState<number>(product?.valoration ?? 0);
+  const [savingValoration, setSavingValoration] = useState(false);
   const specsRef = useRef<HTMLDivElement>(null);
+
+  const handleRateProduct = async (rating: number) => {
+    setSavingValoration(true);
+    try {
+      await PRODUCTS_SERVICE.setValoration(product._id, rating);
+      setValoration(rating);
+    } catch (error) {
+      console.error(error);
+      toast.error('No se pudo guardar la valoración. Inténtalo nuevamente.');
+    } finally {
+      setSavingValoration(false);
+    }
+  };
 
   const handleSeeMoreSpecs = () => {
     specsRef.current?.scrollIntoView({ behavior: 'smooth', block: 'center' });
@@ -22,7 +39,7 @@ function DetailPage() {
 
   if (!product) {
   return (
-      <div className="min-vh-100 d-flex align-items-center justify-content-center bg-light">
+      <div className="store-page-background min-vh-100 d-flex align-items-center justify-content-center">
         <div className="text-center">
           <h2 className="fw-bold mb-3">Producto no disponible</h2>
           <button className="btn btn-dark" onClick={() => navigate('/shopPage')}>
@@ -41,7 +58,7 @@ function DetailPage() {
   const rightSpecs = previewSpecs.slice(2, 4);
   
   return (
-    <>
+    <div className="store-page-background">
       <Header 
         cart={cart} 
         removeFromCart={removeFromCart} 
@@ -60,7 +77,7 @@ function DetailPage() {
 
       <main className="d-flex px-5 py-5 w-100" style={{ gap: '6%' }}>
         <div style={{ width: '55%' }}>
-            <div className="card border-0 shadow-sm p-4 bg-white">
+            <div className="card border-0 shadow-sm bg-white" style={{ padding: '2%' }}>
               <div className="text-center">
                 <img
                   src={getImageUrl(product.type, product.image)}
@@ -79,7 +96,7 @@ function DetailPage() {
           </div>
 
           <div style={{ width: '45%' }}>
-            <div className="card border-0 shadow-sm p-4 h-100 bg-white">
+            <div className="card border-0 shadow-sm h-100 bg-white" style={{ padding: '3%' }}>
               <h1 className="text-uppercase fw-black fs-3 mb-3" style={{ color: '#1b1b1b' }}>
                 {product.name}
               </h1>
@@ -88,8 +105,17 @@ function DetailPage() {
                 Vendido por <strong style={{ textDecoration: 'underline' }}>{product.supplier}</strong>
               </p>
 
+              <div className="product-rating">
+                <span>Valora este producto:</span>
+                <RatingStars
+                  rating={valoration}
+                  onRate={handleRateProduct}
+                  disabled={savingValoration}
+                />
+              </div>
+
               <p className="fw-bold fs-3 mt-5" style={{ color: '#E89301' }}>
-                ${product.price}
+                S/{product.price}
               </p>
 
               <div className="d-flex mt-5">
@@ -165,7 +191,7 @@ function DetailPage() {
           <p className="text-white text-center fs-4 mt-4 m-md-0">Next Shop - Todos los derechos reservados</p>
         </div>
       </footer>
-    </>
+    </div>
   );
 }
 

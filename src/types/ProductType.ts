@@ -5,6 +5,7 @@ type ProductType = {
     description: string;
     price: number;
     type: string;
+    valoration: number;
 }
 
 interface ProductProps{

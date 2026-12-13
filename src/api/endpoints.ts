@@ -9,7 +9,8 @@ const CART = {
 
 const PRODUCTS = {
     getProducts: (type: string) => `/data/${type}`,
-    getAllProducts: () => '/data'
+    getAllProducts: () => '/data',
+    setValoration: (id: string) => `/data/${id}/valoration`
 }
 
 const AUTH = {

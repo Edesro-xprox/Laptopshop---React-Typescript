@@ -1,19 +1,22 @@
+import { useLocation } from "react-router-dom";
 import Header from "../components/Header";
 import Product from "../components/Product";
 import { useCart } from "../hooks/useCart";
 
 function CatalogPage(){
+    const location = useLocation();
+    const selectedType = (location.state as { type?: string } | null)?.type || '';
     const  { 
         loadCatalog, data, addToCart, addingIds, cart, removeFromCart, modifyQuantity, isEmpty, cartTotal,
         loadProducts, removeCart, loadingCart, select, handleSelect  
-    } = useCart();
+    } = useCart(selectedType);
 
     const handleProductCategorySelect = (type: string) => {
         handleSelect(type);
     };
 
     return(
-        <>
+        <div className="store-page-background">
             <Header 
                 cart={cart} 
                 removeFromCart={removeFromCart} 
@@ -63,7 +66,7 @@ function CatalogPage(){
                 <p className="text-white text-center fs-4 mt-4 m-md-0">Next Shop - Todos los derechos reservados</p>
                 </div>
             </footer>
-        </>
+        </div>
     )
 }
 
