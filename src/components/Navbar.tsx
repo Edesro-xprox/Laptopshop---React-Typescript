@@ -230,7 +230,7 @@ function Navbar({
         <div className="cart-sidebar-footer">
           {isEmpty ? null : (
             <p className="text-end mb-2">
-              Total pagar: <span className="fw-bold">S/{cartTotal}</span>
+              Total pagar edson: <span className="fw-bold">S/{cartTotal}</span>
             </p>
           )}
           <button
